@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferrari - Сравнение моделей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Основные стили Ferrari */
+        :root {
+            --ferrari-red: rgba(227, 33, 30, 0.85);
+            --ferrari-yellow: rgba(255, 216, 0, 0.7);
+            --ferrari-black: #0a0a0a;
+            --ferrari-dark: #1a1a1a;
+            --ferrari-white: #f0f0f0;
+            --ferrari-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--ferrari-black);
+            color: var(--ferrari-white);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(227, 33, 30, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 216, 0, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--ferrari-red);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--ferrari-white);
+            text-shadow: 0 0 10px rgba(227, 33, 30, 0.7);
+        }
+        
+        .logo-icon {
+            color: var(--ferrari-red);
+            margin-right: 10px;
+            font-size: 2.5rem;
+        }
+        
+        /* Навигация */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        nav a {
+            color: var(--ferrari-white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--ferrari-yellow);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--ferrari-yellow);
+            background-color: rgba(255, 216, 0, 0.1);
+        }
+        
+        /* Основное содержимое */
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--ferrari-red), transparent);
+            margin: 1rem auto;
+        }
+        
+        h1, h2, h3 {
+            color: var(--ferrari-white);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Секции автомобилей */
+        .car-section {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(227, 33, 30, 0.3);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-yellow));
+        }
+        
+       
+        
+        .car-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .car-name {
+            font-size: 2.2rem;
+            color: var(--ferrari-white);
+            text-shadow: 0 0 15px rgba(227, 33, 30, 0.5);
+        }
+        
+        .car-price {
+            font-size: 1.8rem;
+            color: var(--ferrari-yellow);
+            font-weight: bold;
+            background-color: rgba(255, 216, 0, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 216, 0, 0.3);
+        }
+        
+        /* Изображения автомобилей */
+        .car-image-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        figure {
+            margin: 0;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            transition: transform 0.5s ease;
+        }
+        
+       
+        
+        figcaption {
+            font-style: italic;
+            margin-top: 1rem;
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        /* Таблицы характеристик */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .specs-table th, .specs-table td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .specs-table th {
+            background-color: var(--ferrari-red);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .specs-table tr:nth-child(even) {
+            background-color: rgba(40, 40, 40, 0.5);
+        }
+        
+        .specs-table tr:hover {
+            background-color: rgba(227, 33, 30, 0.1);
+        }
+        
+        /* Боковые панели с фактами */
+        aside {
+            background-color: rgba(255, 216, 0, 0.1);
+            border-left: 4px solid var(--ferrari-yellow);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+        
+        aside h3 {
+            color: var(--ferrari-yellow);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        aside h3 i {
+            margin-right: 10px;
+        }
+        
+        /* Раскрывающиеся элементы */
+        details {
+            margin: 1.5rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: rgba(30, 30, 30, 0.7);
+        }
+        
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 1.2rem 1.5rem;
+            background-color: rgba(40, 40, 40, 0.8);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            margin-left: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        
+        summary:hover {
+            background-color: rgba(227, 33, 30, 0.2);
+        }
+        
+        details[open] summary {
+            background-color: rgba(227, 33, 30, 0.3);
+        }
+        
+        .details-content {
+            padding: 1.5rem;
+        }
+        
+        /* Прогресс-бары */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        progress {
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgba(50, 50, 50, 0.8);
+            overflow: hidden;
+        }
+        
+        progress::-webkit-progress-bar {
+            background-color: rgba(50, 50, 50, 0.8);
+            border-radius: 10px;
+        }
+        
+        progress::-webkit-progress-value {
+            background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-yellow));
+            border-radius: 10px;
+        }
+        
+        progress::-moz-progress-bar {
+            background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-yellow));
+            border-radius: 10px;
+        }
+        
+        /* Цитаты */
+        blockquote {
+            border-left: 4px solid var(--ferrari-red);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #ccc;
+            position: relative;
+        }
+        
+        blockquote::before {
+            content: '';
+            font-size: 4rem;
+            color: var(--ferrari-red);
+            position: absolute;
+            left: 0;
+            top: -1rem;
+            opacity: 0.3;
+        }
+        
+        cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-style: normal;
+            color: var(--ferrari-yellow);
+            font-weight: bold;
+        }
+        
+        /* Мини-таблицы */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, rgba(40, 40, 40, 0.8), rgba(20, 20, 20, 0.8));
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 8px 20px rgba(227, 33, 30, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--ferrari-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h4 {
+            color: var(--ferrari-white);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        /* Подвал */
+        
+        footer {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--ferrari-red);
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        .footer-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--ferrari-yellow);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--ferrari-red);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-section a i {
+            margin-right: 8px;
+            color: var(--ferrari-yellow);
+        }
+        
+        .footer-section a:hover {
+            color: var(--ferrari-yellow);
+        }
+        
+       .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    position: relative; /* Добавляем для точного позиционирования */
+}
+
+/* Дополнительное правило для иконок */
+.social-links a i {
+    position: absolute; /* Абсолютное позиционирование */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Точное центрирование */
+    line-height: 1; /* Убираем влияние line-height */
+    font-size: 1.2rem; /* Оптимальный размер иконок */
+}
+        
+        .social-links a:hover {
+            background-color: var(--ferrari-red);
+            transform: translateY(-3px);
+        }
+        
+
+        .car-section,
+.comparison-section {
+    scroll-margin-top: 100px; /* Высота вашего фиксированного заголовка */
+}
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .car-section {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+            
+            .car-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .car-price {
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .car-name {
+                font-size: 1.8rem;
+            }
+            
+            .specs-table th, .specs-table td {
+                padding: 0.8rem 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    .copyright {
+    color: #cccccc;
+    font-size: 1rem;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 88, 0, 0.3);
+    text-align: center;
+    width: 124vw; /* Растягиваем на всю ширину viewport */
+    margin-left: calc(-50vw + 50%); /* Центрируем относительно страницы */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    box-sizing: border-box;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.ferrari-logo {
+    font-weight: bold;
+    color: var(--ferrari-red);
+    letter-spacing: 1px;
+    margin-right: 290px;
+}
+        /* Специальные классы для Ferrari */
+        .ferrari-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ferrari-red), var(--ferrari-yellow));
+            color: var(--ferrari-black);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+        
+        .performance-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            background-color: rgba(30, 30, 30, 0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(227, 33, 30, 0.2);
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--ferrari-yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.newsletter-form input {
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form input::placeholder {
+    color: #888;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--ferrari-yellow);
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 2px rgba(211, 172, 0, 0.2);
+}
+
+.newsletter-form button {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--ferrari-red), #c42021);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.newsletter-form button:hover {
+    background: linear-gradient(135deg, #e31e24, var(--ferrari-red));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(227, 33, 30, 0.3);
+}
+
+.newsletter-form button:active {
+    transform: translateY(0);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .newsletter-form {
+        gap: 0.7rem;
+    }
+    
+    .newsletter-form input,
+    .newsletter-form button {
+        padding: 0.7rem 1rem;
+    }
+}
+/* Состояние загрузки */
+.newsletter-form.loading button {
+    background: linear-gradient(135deg, #666, #888);
+    cursor: not-allowed;
+}
+
+.newsletter-form.success button {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+/* Сообщение об успехе */
+.newsletter-message {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-align: center;
+    display: none;
+}
+
+.newsletter-message.success {
+    display: block;
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.newsletter-message.error {
+    display: block;
+    background-color: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+/* Дополнительные стили для анимаций */
+.newsletter-form.loading button {
+    background: linear-gradient(135deg, #666, #888);
+    cursor: not-allowed;
+}
+
+.newsletter-form.success button {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.newsletter-form.loading button:hover,
+.newsletter-form.success button:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.loading-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Сообщение об успехе */
+.newsletter-message {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-align: center;
+    display: none;
+}
+
+.newsletter-message.success {
+    display: block;
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.newsletter-message.error {
+    display: block;
+    background-color: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+</style>
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-horse-head logo-icon"></i>
+                <span>FERRARI</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sf90">SF90 Stradale</a></li>
+                    <li><a href="#f8">F8 Tributo</a></li>
+                    <li><a href="#812" onclick="scrollTo812()">812 Superfast</a></li>
+                    <li><a href="#comparison">Сравнение</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main>
+        <h1 class="page-title">Ferrari: Сравнение моделей</h1>
+       
+        <!-- Ferrari SF90 -->
+        
+        <section id="sf90" class="car-section">
+            <div class="car-header">
+                <h2 class="car-name">Ferrari SF90 Stradale</h2>
+                <div class="car-price">от 625 000 €</div>
+            </div>
+            
+            <div class="performance-stats">
+                <div class="stat">
+                    <div class="stat-value">2.5с</div>
+                    <div class="stat-label">0-100 км/ч</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">1000 л.с.</div>
+                    <div class="stat-label">Мощность</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">340 км/ч</div>
+                    <div class="stat-label">Макс. скорость</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">6.5 л/100км</div>
+                    <div class="stat-label">Расход топлива</div>
+                </div>
+            </div>
+            
+            <div class="car-image-container">
+                <figure>
+                    <img src="Fir1.1.jpg" alt="Ferrari SF90 Stradale">
+                    <figcaption>Ferrari SF90 Stradale - первый серийный гибридный спорткар Ferrari</figcaption>
+                </figure>
+             </div>
+
+            <table class="specs-table">
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td><span class="ferrari-badge">Гибридный</span> (бензиновый V8 + 3 электромотора)</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>6.5 л/100 км (комбинированный)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>8-ступенчатая роботизированная</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4710×1972×1186 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>74 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>2.5 с</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>340 км/ч</td>
+                </tr>
+            </table>
+            
+            <aside>
+                <h3><i class="fas fa-lightbulb"></i> Интересный факт</h3>
+                <p>SF90 Stradale - первый серийный автомобиль Ferrari с системой полного привода. Название модели отдает дань 90-летию команды Ferrari в Формуле-1.</p>
+            </aside>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div class="details-content">
+                    <p>ABS, ESP, система стабилизации, 8 подушек безопасности, система помощи при торможении, система контроля тяги, система предотвращения столкновений, камеры кругового обзора, датчики парковки.</p>
+                </div>
+            </details>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Рейтинг безопасности Euro NCAP:</span>
+                    <span>85%</span>
+                </div>
+                <progress value="85" max="100">85%</progress>
+            </div>
+            
+            <blockquote>
+                "Ferrari SF90 Stradale - это не просто автомобиль, это технологический прорыв. Сочетание мощности ДВС и электромоторов создает невероятные ощущения за рулем."
+                <cite>- Автообозреватель Top Gear</cite>
+            </blockquote>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h4>Wi-Fi и Bluetooth</h4>
+                    <p>Есть</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h4>Тормозная система</h4>
+                    <p>Карбон-керамические диски</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Гарантийный срок</h4>
+                    <p>3 года / неограниченный пробег</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Год выпуска</h4>
+                    <p><time datetime="2019">2019</time></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ferrari F8 -->
+        <section id="f8" class="car-section">
+            <div class="car-header">
+                <h2 class="car-name">Ferrari F8 Tributo</h2>
+                <div class="car-price">от 260 000 €</div>
+            </div>
+            
+            <div class="performance-stats">
+                <div class="stat">
+                    <div class="stat-value">2.9с</div>
+                    <div class="stat-label">0-100 км/ч</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">720 л.с.</div>
+                    <div class="stat-label">Мощность</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">340 км/ч</div>
+                    <div class="stat-label">Макс. скорость</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">11.8 л/100км</div>
+                    <div class="stat-label">Расход топлива</div>
+                </div>
+            </div>
+            
+            <div class="car-image-container">
+                <figure>
+                    <img src="Fir2.jpg" alt="Ferrari F8 Tributo">
+                    <figcaption>Ferrari F8 Tributo - дань уважения самому мощному V8 в истории Ferrari</figcaption>
+                </figure>
+            </div>
+            
+            <table class="specs-table">
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td><span class="ferrari-badge">Бензиновый</span> V8 с двойным турбонаддувом</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>11.8 л/100 км (комбинированный)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>7-ступенчатая роботизированная</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>7</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4611×1979×1206 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>200 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>2.9 с</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>340 км/ч</td>
+                </tr>
+            </table>
+            
+            <aside>
+                <h3><i class="fas fa-lightbulb"></i> Интересный факт</h3>
+                <p>F8 Tributo получил награду "International Engine of the Year" за свой двигатель V8, который признан лучшим в своем классе три года подряд.</p>
+            </aside>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div class="details-content">
+                    <p>ABS, ESP, система стабилизации, 6 подушек безопасности, система помощи при торможении, система контроля тяги, система курсовой устойчивости, датчики давления в шинах.</p>
+                </div>
+            </details>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Рейтинг безопасности Euro NCAP:</span>
+                    <span>82%</span>
+                </div>
+                <progress value="82" max="100">82%</progress>
+            </div>
+            
+            <blockquote>
+                "F8 Tributo - это квинтэссенция Ferrari с двигателем V8. Он предлагает идеальный баланс между управляемостью, комфортом и производительностью."
+                <cite>- Автоэксперт Car and Driver</cite>
+            </blockquote>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h4>Wi-Fi и Bluetooth</h4>
+                    <p>Есть</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h4>Тормозная система</h4>
+                    <p>Карбон-керамические диски</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Гарантийный срок</h4>
+                    <p>3 года / неограниченный пробег</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Год выпуска</h4>
+                    <p><time datetime="2019">2019</time></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ferrari 812 -->
+        <section id="812" class="car-section">
+            <div class="car-header">
+                <h2 class="car-name">Ferrari 812 Superfast</h2>
+                <div class="car-price">от 335 000 €</div>
+            </div>
+            
+            <div class="performance-stats">
+                <div class="stat">
+                    <div class="stat-value">2.9с</div>
+                    <div class="stat-label">0-100 км/ч</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">800 л.с.</div>
+                    <div class="stat-label">Мощность</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">340 км/ч</div>
+                    <div class="stat-label">Макс. скорость</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">15.2 л/100км</div>
+                    <div class="stat-label">Расход топлива</div>
+                </div>
+            </div>
+            
+            <div class="car-image-container">
+                <figure>
+                    <img src="Fir3.1.jpg" alt="Ferrari 812 Superfast">
+                    <figcaption>Ferrari 812 Superfast - самый мощный серийный Ferrari с двигателем V12</figcaption>
+                </figure>
+            </div>
+            
+            <table class="specs-table">
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td><span class="ferrari-badge">Бензиновый</span> V12 атмосферный</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>15.2 л/100 км (комбинированный)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>7-ступенчатая роботизированная</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>7</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4657×1971×1276 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>210 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>2.9 с</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>340 км/ч</td>
+                </tr>
+            </table>
+            <script>
+function scrollTo812() {
+    const element = document.getElementById('812');
+    if (element) {
+        // Прокручиваем к началу элемента с небольшим отступом сверху
+        const yOffset = -100; // Отступ от верха страницы (в пикселях)
+        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        
+        window.scrollTo({
+            top: y,
+            behavior: 'smooth'
+        });
+    }
+}
+</script>
+            
+            <aside>
+                <h3><i class="fas fa-lightbulb"></i> Интересный факт</h3>
+                <p>812 Superfast оснащен самым мощным в истории Ferrari атмосферным двигателем V12 объемом 6.5 литра, который развивает 800 л.с.</p>
+            </aside>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div class="details-content">
+                                       <p>ABS, ESP, система стабилизации, 6 подушек безопасности, система помощи при торможении, система контроля тяги, система предотвращения столкновений, адаптивный круиз-контроль, мониторинг слепых зон, система удержания в полосе.</p>
+                </div>
+            </details>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Рейтинг безопасности Euro NCAP:</span>
+                    <span>80%</span>
+                </div>
+                <progress value="80" max="100">80%</progress>
+            </div>
+            
+            <blockquote>
+                "812 Superfast - это не просто автомобиль, это символ. С ним Ferrari возвращается к своим корням, предлагая чистый, атмосферный V12 в эпоху турбин и гибридов."
+                <cite>- Автожурналист Motor Trend</cite>
+            </blockquote>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h4>Wi-Fi и Bluetooth</h4>
+                    <p>Есть</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h4>Тормозная система</h4>
+                    <p>Карбон-керамические диски</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Гарантийный срок</h4>
+                    <p>3 года / неограниченный пробег</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Год выпуска</h4>
+                    <p><time datetime="2017">2017</time></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Сравнительная таблица -->
+        <section id="comparison" class="car-section">
+            <h2>Сравнительная таблица моделей Ferrari</h2>
+            
+            <table class="specs-table">
+                <tr>
+                    <th>Характеристика</th>
+                    <th>SF90 Stradale</th>
+                    <th>F8 Tributo</th>
+                    <th>812 Superfast</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td>Гибридный</td>
+                    <td>Бензиновый</td>
+                    <td>Бензиновый</td>
+                </tr>
+                <tr>
+                    <td>Мощность (л.с.)</td>
+                    <td>1000</td>
+                    <td>720</td>
+                    <td>800</td>
+                </tr>
+                <tr>
+                    <td>Крутящий момент (Нм)</td>
+                    <td>800</td>
+                    <td>770</td>
+                    <td>718</td>
+                </tr>
+                <tr>
+                    <td>Разгон 0-100 км/ч</td>
+                    <td>2.5 с</td>
+                    <td>2.9 с</td>
+                    <td>2.9 с</td>
+                </tr>
+                <tr>
+                    <td>Макс. скорость</td>
+                    <td>340 км/ч</td>
+                    <td>340 км/ч</td>
+                    <td>340 км/ч</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>6.5 л/100км</td>
+                    <td>11.8 л/100км</td>
+                    <td>15.2 л/100км</td>
+                </tr>
+                <tr>
+                    <td>Цена</td>
+                    <td>от 625 000 €</td>
+                    <td>от 260 000 €</td>
+                    <td>от 335 000 €</td>
+                </tr>
+            </table>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Общий рейтинг моделей:</span>
+                    <span>88%</span>
+                </div>
+                <progress value="88" max="100">88%</progress>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>О Ferrari</h3>
+                <p>Ferrari - итальянский производитель спортивных автомобилей, основанный Энцо Феррари в 1939 году.</p>
+                <p>Компания известна своими участиями в Формуле-1 и производством роскошных высокопроизводительных автомобилей.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Via Abetone Inferiore 4, 41053 Maranello MO, Италия</a></li>
+                    <li><a href="tel:+390536949111"><i class="fas fa-phone"></i> +39 0536 949111</a></li>
+                    <li><a href="mailto:info@ferrari.com"><i class="fas fa-envelope"></i> info@ferrari.com</a></li>
+                    <li><a href="#"><i class="fas fa-globe"></i> www.ferrari.com</a></li>
+                </ul>
+            </div>
+            
+          <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <ul>
+                    <li><a href="#sf90"><i class="fas fa-car"></i> Ferrari SF90</a></li>
+                    <li><a href="#f8"><i class="fas fa-car"></i> Ferrari F8</a></li>
+                    <li><a href="#812"><i class="fas fa-car"></i> Ferrari 812</a></li>
+                    <li><a href="#comparison"><i class="fas fa-chart-bar"></i> Сравнение моделей</a></li>
+                </ul>
+            </div>
+            
+           <div class="footer-section">
+    <h3>Новости Ferrari</h3>
+    <p>Подпишитесь на нашу рассылку, чтобы получать последние новости о Ferrari:</p>
+    <form class="newsletter-form">
+        <input type="email" placeholder="Ваш email" required>
+        <button type="submit">
+            <span class="button-text">Подписаться</span>
+            <span class="loading-spinner" style="display: none;">↻</span>
+        </button>
+    </form>
+    <!-- Сообщения будут появляться здесь -->
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const newsletterForm = document.querySelector('.newsletter-form');
+    
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            handleNewsletterSubmit(this);
+        });
+    }
+});
+
+function handleNewsletterSubmit(form) {
+    const input = form.querySelector('input[type="email"]');
+    const button = form.querySelector('button');
+    const buttonText = button.querySelector('.button-text');
+    const loadingSpinner = button.querySelector('.loading-spinner');
+    const email = input.value.trim();
+
+    // Валидация email
+    if (!isValidEmail(email)) {
+        showMessage(form, 'Пожалуйста, введите корректный email адрес', 'error');
+        return;
+    }
+
+    // Показываем состояние загрузки
+    form.classList.add('loading');
+    button.disabled = true;
+    input.disabled = true;
+    buttonText.style.display = 'none';
+    loadingSpinner.style.display = 'inline-block';
+
+    // Имитация отправки на сервер
+    setTimeout(() => {
+        // Успешная отправка
+        form.classList.remove('loading');
+        form.classList.add('success');
+        buttonText.textContent = 'Успешно!';
+        buttonText.style.display = 'inline-block';
+        loadingSpinner.style.display = 'none';
+        
+        showMessage(form, 'Вы успешно подписались на рассылку Ferrari!', 'success');
+        
+        // Сбрасываем форму через 3 секунды
+        setTimeout(() => {
+            form.reset();
+            form.classList.remove('success');
+            buttonText.textContent = 'Подписаться';
+            button.disabled = false;
+            input.disabled = false;
+        }, 3000);
+        
+    }, 2000);
+}
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function showMessage(form, message, type) {
+    // Удаляем предыдущие сообщения
+    const existingMessage = form.parentNode.querySelector('.newsletter-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+
+    // Создаем новое сообщение
+    const messageElement = document.createElement('div');
+    messageElement.className = `newsletter-message ${type}`;
+    messageElement.textContent = message;
+    messageElement.style.display = 'block';
+    
+    // Добавляем анимацию появления
+    messageElement.style.opacity = '0';
+    messageElement.style.transform = 'translateY(-10px)';
+    messageElement.style.transition = 'all 0.3s ease';
+
+    // Вставляем сообщение после формы
+    form.parentNode.insertBefore(messageElement, form.nextSibling);
+
+    // Анимация появления
+    setTimeout(() => {
+        messageElement.style.opacity = '1';
+        messageElement.style.transform = 'translateY(0)';
+    }, 10);
+
+    // Автоматически скрываем сообщение
+    setTimeout(() => {
+        messageElement.style.opacity = '0';
+        messageElement.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            if (messageElement.parentNode) {
+                messageElement.remove();
+            }
+        }, 300);
+    }, type === 'success' ? 5000 : 4000);
+}
+</script>
+
+    <div class="copyright">
+    <span class="ferrari-logo"></span> © 2035. Я разработчик, я так вижу.
+</div>
+
+    <script>
+        // Добавляем плавную прокрутку для навигационных ссылок
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми секциями автомобилей
+        document.querySelectorAll('.car-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
